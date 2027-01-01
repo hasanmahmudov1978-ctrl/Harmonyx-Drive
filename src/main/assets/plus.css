@@ -1,0 +1,17 @@
+#more{font-size:21px}#drawer article{padding:10px 16px 16px;max-height:90vh}#deck{overflow:auto;overscroll-behavior:contain}
+#heading{display:flex;align-items:center;justify-content:space-between;font-size:19px;border-bottom:1px solid #dce5e1}
+#deck button,#deck select,#deck>input{width:100%;margin-top:5px;text-align:left;background:#edf5f2;padding:11px 14px;min-height:44px;font-size:15px;border-radius:12px;border:0;color:#135348}
+#deck h3{margin:18px 0 8px}#deck p{margin:11px 2px;color:#516664}#deck input[type=number]{width:105px;flex:none;background:#eef5f3;font-size:15px;margin-left:auto}
+#alert{position:fixed;bottom:168px;background:#ffe8a6;color:#172421;font-size:16px;font-weight:650;left:8px;right:8px;z-index:1800;padding:12px;border-radius:12px}
+#lanes span{display:inline-block;font-size:22px;color:#adb7b9;border-right:1px solid #607c7b;padding:0 6px}
+#lanes .good{background:#08775f;color:white;font-weight:800}
+#hud{position:fixed;inset:0;z-index:2200;background:black;text-align:center;color:#55ffb9;padding:5vh 10px}
+#hud div{transform:scaleY(-1);font-size:11vmin;padding:3vh 0}#hud strong{font-size:24vmin}#hud p{font-size:7vmin}#exitHud{background:#193329;color:white}
+body.dark{background:#051115;color:#d9ece7}body.dark #map{filter:invert(1) hue-rotate(180deg) brightness(.76)}
+.dark article,.dark form,.dark button,.dark input,.dark #results,.dark #variants,.dark select,.dark #deck button,.dark #deck input,.dark #deck select{background:#1b3035;color:#e3faf4}
+.dark #deck p{color:#c3d6d1}.dark #deck button{background:#25454a}.dark #variants .chosen{background:#008268}
+.pip header,.pip #tools,.pip #map,.pip #status,.pip .modal,.pip #alert{display:none!important}.pip footer{position:fixed;inset:0;width:100%;height:100%}.pip #panel{flex-direction:row;height:100%;padding:5px}.pip #road{display:none}.pip strong{font-size:34vw}.pip #limit{height:34vw;width:34vw;font-size:14vw}
+@media(max-width:365px){#bar button{font-size:12px;padding:0 4px}#from{min-width:52px}#find,#country{padding:0 5px}}
+@media(orientation:landscape) and (max-height:550px){#alert{bottom:10px;right:200px}#drawer article{max-height:92vh}#hud div{padding:0}#hud p{margin:4px}}
+
+#alert{z-index:2000}#bar #from{min-width:0}#hud #hudNext{font-size:6vmin}#deck button:active{background:#aadacb;color:#133}#deck>input{font-size:16px}

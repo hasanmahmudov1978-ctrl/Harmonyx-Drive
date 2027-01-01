@@ -1,0 +1,19 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; object-src 'none'; base-uri 'none'">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="plus.css"></head><body>
+<div id="map"></div>
+<header><div id="bar"><button id="more" aria-label="Меню">☰</button><button id="from">Откуда · GPS</button><button id="near">Рядом</button><button id="voice">Голос выкл.</button></div><form id="search"><button id="country" type="button">DE ＋</button><input id="query" placeholder="Куда?" maxlength="145" required><button id="mic" aria-label="Голосовой ввод" type="button">🎙</button><button id="find">Найти</button></form>
+<div id="results" hidden></div>
+<section id="turn" hidden><b id="next"></b><small id="trip"></small><div id="lanes"></div><button id="cancel">×</button></section>
+<div id="variants" hidden></div></header>
+<div id="poi" class="modal" hidden><article><h2>Рядом с центром карты</h2><p>До 3 км по прямой · данные OSM</p><select id="category"></select><div id="places"></div><button id="dismiss">На карту</button></article></div>
+<div id="tools"><button id="zoom">＋</button><button id="minus">−</button><button id="locate">◎</button></div>
+<footer><div id="status">Нажми ◎ для доступа к GPS</div>
+<div id="panel"><div><small>СКОРОСТЬ</small><strong id="speed">—</strong><small>км/ч</small></div>
+<div id="road"><b id="notice">Harmonyx Drive</b><span id="street">Ориентируйся на знаки</span></div>
+<div><small>ЛИМИТ OSM</small><div id="limit">—</div></div></div></footer>
+<div id="sheet" hidden><article><h2>Страны поиска</h2><p>Германия включена всегда. Добавь страны для поиска адресов. Карта и маршруты работают и за границей.</p><div id="countries"></div><button id="done">Готово</button></article></div>
+<div class="modal" id="drawer" hidden><article><div id="heading"><b>Harmonyx Drive</b><button id="closeMore">Закрыть</button></div><div id="deck"></div></article></div>
+<div id="alert" hidden></div>
+<div id="hud" hidden><div><strong id="hudSpeed"></strong><span id="hudLimit"></span><p id="hudNext"></p></div><button id="exitHud">Закрыть HUD</button></div>
+<script src="leaflet.js"></script><script src="logic.js"></script><script src="drive.js"></script><script src="routing.js"></script><script src="plus.js"></script></body></html>
