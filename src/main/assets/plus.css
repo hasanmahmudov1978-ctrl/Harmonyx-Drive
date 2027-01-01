@@ -15,3 +15,54 @@ body.dark{background:#051115;color:#d9ece7}body.dark #map{filter:invert(1) hue-r
 @media(orientation:landscape) and (max-height:550px){#alert{bottom:10px;right:200px}#drawer article{max-height:92vh}#hud div{padding:0}#hud p{margin:4px}}
 
 #alert{z-index:2000}#bar #from{min-width:0}#hud #hudNext{font-size:6vmin}#deck button:active{background:#aadacb;color:#133}#deck>input{font-size:16px}
+
+footer{z-index:1150}
+#road{flex:1;justify-items:center;grid-template-columns:minmax(0,1fr)}
+#notice,#street{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#start{width:min(100%,180px);min-height:48px;background:#74f1c0;color:#092e29;font-size:18px;font-weight:750;border-radius:16px;padding:0 6px}
+#start span{font-size:.77em;margin-right:3px}
+#start:disabled{background:#35575a;color:#ecf6f5;opacity:1}
+#start:enabled:active{background:#4bce9f}
+@media(max-width:360px){#panel{padding:0 8px;gap:4px}#start{font-size:16px}}
+@media(orientation:landscape) and (max-height:550px){
+ #road{width:100%;flex:0 0 auto}
+ #status{white-space:nowrap}
+ #panel{height:calc(100% - 34px)}
+}
+@media(orientation:landscape) and (max-height:375px){
+ #panel{gap:2px}#road{gap:2px}#speed{font-size:36px}#limit{width:55px;height:55px;font-size:24px;margin:2px auto}
+}
+@media(orientation:landscape) and (max-height:300px){
+ #panel{display:grid;grid-template-columns:1fr 1fr}
+ #road{grid-column:1/3;grid-row:2}
+ #notice,#street{display:none}
+}
+
+#tools button{display:grid;place-items:center;box-sizing:border-box;color:#081d20;background:#fff;border:1px solid #71898b;box-shadow:0 2px 6px #001c2440}
+#tools svg{width:26px;height:26px;pointer-events:none}
+#tools button:active{background:#b4f3dc}
+.dark #tools button{color:#fff;background:#10292e;border-color:#aec6ca}
+.dark #tools button:active{background:#096852}
+#tools button:focus-visible,#start:focus-visible{outline:3px solid #1684f1;outline-offset:2px}
+#panel,#tools,header{font-synthesis:none}
+#panel,#tools,header,#drawer{ text-rendering:optimizeLegibility }
+@media(max-height:670px){#tools{flex-direction:column}}
+@media(orientation:landscape) and (max-height:550px){#tools{flex-direction:row}}
+
+#recenter{position:fixed;left:12px;bottom:193px;z-index:1110;display:flex;align-items:center;gap:7px;background:#082f34;color:white;box-shadow:0 2px 6px #001c2440;border:1px solid #fff;font-size:15px;min-height:44px}
+#recenter svg{width:24px;height:24px}
+#recenter:active{background:#08765c}
+.pip #recenter{display:none}
+#alert{bottom:245px}
+#variants,#results{margin-right:54px}
+header{max-height:calc(100% - 255px);overflow-y:auto;scrollbar-width:none}
+@media(orientation:landscape) and (max-height:550px){
+ #recenter{bottom:22px}
+ #tools{bottom:22px}
+ #alert{bottom:76px}
+ #variants,#results{margin-right:0}
+ header{max-height:calc(100% - 80px)}
+}
+@media(orientation:landscape) and (max-width:540px) and (max-height:550px){
+ #recenter{font-size:0;gap:0;padding:0 10px}
+}

@@ -3,7 +3,7 @@
  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
  <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
- <application android:allowBackup="false" android:label="Harmonyx Drive" android:icon="@drawable/icon" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+ <application android:hardwareAccelerated="true" android:allowBackup="false" android:label="Harmonyx Drive" android:icon="@drawable/icon" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
  <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc"/>
  <meta-data android:name="androidx.car.app.minCarApiLevel" android:value="1"/>
  <service android:name=".CarService" android:exported="true">

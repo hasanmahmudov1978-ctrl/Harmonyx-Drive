@@ -7,10 +7,11 @@
 <section id="turn" hidden><b id="next"></b><small id="trip"></small><div id="lanes"></div><button id="cancel">×</button></section>
 <div id="variants" hidden></div></header>
 <div id="poi" class="modal" hidden><article><h2>Рядом с центром карты</h2><p>До 3 км по прямой · данные OSM</p><select id="category"></select><div id="places"></div><button id="dismiss">На карту</button></article></div>
-<div id="tools"><button id="zoom">＋</button><button id="minus">−</button><button id="locate">◎</button></div>
+<div id="tools"><button id="zoom" aria-label="Приблизить карту"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button><button id="minus" aria-label="Отдалить карту"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button id="locate" aria-label="Моё местоположение"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" stroke-width="2.8"/><circle cx="12" cy="12" r="3.5" stroke="none" fill="currentColor"/></svg></button></div>
+<button type="button" id="recenter" aria-label="Вернуться к машине и следовать за ней"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17v-6l3-7h12l3 7v6H3ZM4 10h16M6 14h2m8 0h2M5 18v2m14-2v2"/></svg>К машине</button>
 <footer><div id="status">Нажми ◎ для доступа к GPS</div>
 <div id="panel"><div><small>СКОРОСТЬ</small><strong id="speed">—</strong><small>км/ч</small></div>
-<div id="road"><b id="notice">Harmonyx Drive</b><span id="street">Ориентируйся на знаки</span></div>
+<div id="road"><b id="notice">Harmonyx Drive</b><span id="street">Ориентируйся на знаки</span><button type="button" id="start" disabled><span aria-hidden="true">▶</span> Пуск</button></div>
 <div><small>ЛИМИТ OSM</small><div id="limit">—</div></div></div></footer>
 <div id="sheet" hidden><article><h2>Страны поиска</h2><p>Германия включена всегда. Добавь страны для поиска адресов. Карта и маршруты работают и за границей.</p><div id="countries"></div><button id="done">Готово</button></article></div>
 <div class="modal" id="drawer" hidden><article><div id="heading"><b>Harmonyx Drive</b><button id="closeMore">Закрыть</button></div><div id="deck"></div></article></div>

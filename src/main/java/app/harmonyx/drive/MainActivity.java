@@ -60,6 +60,7 @@ public class MainActivity extends Activity implements LocationListener {
   web=new WebView(this);
   setContentView(web);
   WebSettings w=web.getSettings();
+  w.setUseWideViewPort(true);w.setLoadWithOverviewMode(false);
   w.setJavaScriptEnabled(true);w.setDomStorageEnabled(true);
   w.setAllowFileAccess(false);w.setAllowContentAccess(false);
   w.setUserAgentString(w.getUserAgentString()+" HarmonyxDrive/0.3 (app.harmonyx.drive)");

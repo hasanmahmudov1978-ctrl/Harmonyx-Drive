@@ -21,7 +21,19 @@ selectRegions();
 $('country').onclick=()=>$('sheet').hidden=false;
 $('done').onclick=selectRegions;
 $('zoom').onclick=()=>map.zoomIn();$('minus').onclick=()=>map.zoomOut();
-map.on('dragstart',()=>follow=false);
+map.on('dragstart',()=>{follow=false;waitingForCar=false;});
+let waitingForCar=false;
+$('recenter').onclick=()=>{
+ follow=true;
+ if(here){
+  waitingForCar=false;
+  map.stop().panTo(here,{animate:false});
+ }else{
+  waitingForCar=true;
+  note('Ищу машину · нужен точный сигнал GPS');
+  callNative('gps');
+ }
+};
 $('locate').onclick=()=>{follow=true;if(here)map.setView(here,16);else fetch('gps',{cache:'no-store'});};
 async function api(type,args){
  const res=await fetch('api?'+new URLSearchParams({type,...args}),{cache:'no-store'});
@@ -36,9 +48,13 @@ function say(msg){if(talk)callNative('say?msg='+encodeURIComponent(msg.slice(0,2
 function voiceState(on,msg){talk=on;set('voice',on?'Голос вкл.':'Голос выкл.');$('voice').classList.toggle('on',on);said='';if(!on&&msg!=='Голос выключен')message(msg);}
 $('voice').onclick=()=>callNative('voice');
 $('mic').onclick=()=>{if(!voiceBusy)callNative('mic');};
+function updateStart(){
+ $('start').disabled=active||!options[picked];
+}
+$('start').onclick=()=>{if(!$('start').disabled)startTrip();};
 function clear(){
  finishLog(); resetEvents();
- seq++;active=false;route=goal=null;said='';options=[];
+ seq++;active=false;route=goal=null;said='';options=[];updateStart();
  if(line)line.remove();if(flag)flag.remove();
  paint.forEach(l=>l.remove());paint=[];
  for(const id of ['turn','results','variants'])$(id).hidden=true;
@@ -51,7 +67,7 @@ function source(p,name){
  const keep=goal,oldName=goalName;clear();resetSearch();origin=p;
  if(sourcePin)sourcePin.remove();
  set('from','Откуда · '+name);
- if(p){sourcePin=marker(p,'dot');follow=false;map.setView(p,14);}
+ if(p){sourcePin=marker(p,'end');follow=false;map.setView(p,14);}
  else{follow=true;if(here)map.setView(here,16);}
  if(keep)destination(keep,oldName);
 }
@@ -85,7 +101,7 @@ async function spoken(text){
   const fast=/быстр/i.test(text);
   choose(fast?0:options.reduce((j,o,i)=>o.r.distance<options[j].r.distance?i:j,0));return;
  }
- if(options.length&&/^(поехали|начать|старт)/i.test(text)){startTrip();return;}
+ if(options.length&&/^(поехали|начать|старт|пуск)/i.test(text)){startTrip();return;}
  const [a,b]=command(text);
  if(!b)return;
  if(!a){
@@ -117,7 +133,7 @@ async function build(auto=false){
  if(!goal||!start||active)return;
  if(!auto)resetEvents();
  const token=++seq;active=true;set('next','Сравниваю маршруты…');set('trip','Valhalla · без учёта пробок');
- if(!auto){if(line)line.remove();route=null;}options=[];paint.forEach(l=>l.remove());paint=[];$('variants').hidden=true;
+ if(!auto){if(line)line.remove();route=null;}options=[];updateStart();paint.forEach(l=>l.remove());paint=[];$('variants').hidden=true;
  try{
   const r=await routesFor(start);
   if(seq!==token)return;
@@ -132,12 +148,11 @@ async function build(auto=false){
    action(box,title+' · '+minutes(r.duration)+' · '+distance(r.distance)+' · '+estimate(r.distance)+(r.delay?' · +'+minutes(r.delay):''),()=>choose(i));
    return path;
   });
-  action(box,'Начать поездку',startTrip).id='start';
   if(auto){picked=0;startTrip(true);say('Маршрут обновлён');return;}
   choose(0);
   say('Вариантов: '+options.length+'. Проверьте маршрут перед началом поездки.');
- }catch(e){if(token===seq){set('next','Маршрут недоступен');set('trip',prefs.traffic?'Проверь TomTom или отключи пробки':'Нажми здесь, чтобы повторить');if(auto)note('Нет связи · сохранён прежний путь');}}
- finally{if(token===seq)active=false;}
+ }catch(e){if(token===seq){options=[];updateStart();set('next','Маршрут недоступен');set('trip',prefs.traffic?'Проверь TomTom или отключи пробки':'Нажми здесь, чтобы повторить');if(auto)note('Нет связи · сохранён прежний путь');}}
+ finally{if(token===seq){active=false;updateStart();}}
 }
 function choose(i){
  picked=i;set('next','Выбери маршрут');set('trip',options[i].r.traffic?'TomTom · с учётом пробок':'Среди найденных · без учёта пробок');
@@ -151,7 +166,7 @@ function startTrip(auto=false){
  const data=options[picked].r,points=data.geometry.coordinates.map(c=>[c[1],c[0]]);
  let length=0;
  const steps=[];data.legs.forEach((leg,j)=>leg.steps.forEach((s,i)=>{const at=length;length+=s.distance;steps.push({at,name:s.name,m:s.maneuver,intersections:s.intersections||[],stop:s.maneuver.type==='arrive'&&j<data.legs.length-1});}));
- line=paint[picked];paint.forEach(l=>{if(l!==line)l.remove();});paint=[];options=[];$('variants').hidden=true;
+ line=paint[picked];paint.forEach(l=>{if(l!==line)l.remove();});paint=[];options=[];updateStart();$('variants').hidden=true;
  route={points,steps,length,at:0,seconds:data.duration};said='';follow=true;beginTrip(data,auto===true);
  if(here){map.setView(here,16);guide();}else{set('next','Ожидание GPS');set('trip','Для навигации нажми ◎');}
 }
@@ -212,8 +227,9 @@ function fix(lat,lon,speed,acc,heading){
  if(acc>35){gpsStatus('Слабый сигнал GPS');return;}
  stale=setTimeout(()=>gpsStatus('Нет свежих данных GPS'),6000);
  here=[lat,lon];snapshot=[speed,acc,heading];
- if(!me){me=marker(here,'dot');if(follow)map.setView(here,16);}
+ if(!me){me=marker(here,'dot');if(follow&&!waitingForCar)map.setView(here,16);}
  else me.setLatLng(here);
+ if(waitingForCar){waitingForCar=false;follow=true;$('alert').hidden=true;}
  if(follow)map.panTo(here,{animate:false});
  statusLine('GPS ±'+Math.ceil(acc)+' м  ·  '+(loading?'Загрузка лимитов…':'Приоритет у дорожных знаков'));
  recordFix();display();loadRoads();

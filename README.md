@@ -1,11 +1,17 @@
-# Harmonyx Drive 0.3
+# Harmonyx Drive 0.3.1
 
 Тестовая версия навигатора для Android 8+ и интерактивный прототип для Windows.
 
-- [Установить тестовый APK](downloads/Harmonyx-Drive-0.3.apk)
-- [Открыть демо Windows](downloads/Harmonyx-Drive-0.3.exe)
+- [Установить тестовый APK](downloads/Harmonyx-Drive-0.3.1.apk)
+- [Открыть демо Windows](downloads/Harmonyx-Drive-0.3.1.exe)
 - [Инструкция и ограничения](Drive-Guide.txt)
 - [Контрольные суммы SHA-256](downloads/SHA256SUMS.txt)
+
+## Что изменилось в 0.3.1
+
+«Пуск» закреплён на основном экране и становится активным после расчёта маршрута. Кнопка «К машине» возвращает карту к GPS-маркеру без смены масштаба. Значки управления картой справа стали контрастнее.
+
+[Предыдущая версия 0.3](https://github.com/hasanmahmudov1978-ctrl/Harmonyx-Drive/tree/v0.3)
 
 ## Прототип Windows
 
